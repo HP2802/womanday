@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Thiệp Chúc Mừng 20/10</title>
+<style>
+  body {
+    margin: 0; 
+    height: 100vh; 
+    background: linear-gradient(to bottom, #ffe6f0, #fff0f5);
+    font-family: 'Arial', sans-serif;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column; 
+    justify-content: center; 
+    align-items: center;
+    color: #c71585;
+    text-align: center;
+  }
+  h1 {
+    font-size: 3em; 
+    margin-bottom: 0.2em;
+  }
+  p {
+    font-size: 1.5em; 
+    margin-top: 0;
+  }
+  .flower {
+    position: fixed;
+    top: -10vh;
+    width: 30px;
+    height: 30px;
+    background: url('https://i.ibb.co/9bYk2yF/flower.png') no-repeat center/contain;
+    animation: fall linear infinite;
+  }
+  @keyframes fall {
+    to {
+      transform: translateY(110vh) rotate(360deg);
+    }
+  }
+  audio {
+    display: none;
+  }
+</style>
+</head>
+<body>
+  <h1>Chúc Mừng Ngày Phụ Nữ Việt Nam 20/10!</h1>
+  <p>Chúc mẹ luôn xinh đẹp, mạnh khỏe và hạnh phúc.
+Cảm ơn mẹ đã yêu thương con và các em.</p>
+  
+  <audio autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-sunny.mp3" type="audio/mpeg" />
+  </audio>
+  
+  <script>
+    for(let i = 0; i < 40; i++) {
+      let flower = document.createElement('div');
+      flower.classList.add('flower');
+      flower.style.left = Math.random() * 100 + 'vw';
+      flower.style.animationDuration = (3 + Math.random() * 4) + 's';
+      flower.style.opacity = Math.random();
+      flower.style.fontSize = (10 + Math.random() * 20) + 'px';
+      document.body.appendChild(flower);
+    }
+  </script>
+</body>
+</html>
